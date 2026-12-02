@@ -11,6 +11,11 @@ import {
     loadBuildableSetParts,
 } from "./inventory";
 import {
+    getCachedBuildability,
+    getCollectionFingerprint,
+    saveCachedBuildability,
+} from "./buildabilityCache";
+import {
     listCollection,
     listWishlist,
     removeCollectionItem,
@@ -107,14 +112,35 @@ app.get("/api/sets/:setNum/buildability", requireAuth, async (request, response)
     }
 
     try {
-        const collection = await listCollection(getAuthenticatedUserId(response));
+        const userId = getAuthenticatedUserId(response);
+        const collection = await listCollection(userId);
+        const collectionFingerprint = getCollectionFingerprint(collection);
+        const cachedSummary = await getCachedBuildability(
+            userId,
+            setNum,
+            collectionFingerprint,
+        );
+
+        if (cachedSummary) {
+            response.json(cachedSummary);
+            return;
+        }
+
         const availableInventory = await aggregateCollectionParts(
             collection,
             (ownedSetNum) => loadBuildableSetParts(ownedSetNum, apiKey),
         );
         const targetParts = await loadBuildableSetParts(setNum, apiKey);
+        const summary = compareInventories(availableInventory, targetParts);
 
-        response.json(compareInventories(availableInventory, targetParts));
+        await saveCachedBuildability(
+            userId,
+            setNum,
+            summary,
+            collectionFingerprint,
+        );
+
+        response.json(summary);
     } catch (error) {
         console.error("Buildability comparison error:", error);
         response.status(500).json({ message: "Unable to calculate set buildability." });

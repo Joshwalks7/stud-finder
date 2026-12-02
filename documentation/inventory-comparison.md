@@ -2,7 +2,7 @@
 
 ## Last updated
 
-November 25, 2026
+December 1, 2026
 
 ## Feature goal
 
@@ -18,8 +18,8 @@ The first version will:
 - Exclude minifigures.
 - Display the percentage of required non-minifigure pieces available.
 
-The Explore page may later show missing pieces, quantities, and which owned
-sets contributed available pieces.
+The Explore page shows missing pieces, quantities, and which owned sets
+contributed available pieces.
 
 ## Work completed
 
@@ -79,8 +79,13 @@ The Explore page handles one target set at a time. It includes:
 
 - A set-number search form.
 - A mobile-first percentage and progress bar.
+- A plain-language comparison summary with usable, required, and missing
+  quantities.
 - Required, available, usable, and missing counts.
 - A missing-parts list.
+- Mobile-friendly part views for Missing Parts, Parts You Have, and All Parts.
+- Expandable contributor details for available parts, including the owned set
+  name and quantity contributed.
 - Loading, error, and signed-out states.
 - Links from Home page results to Explore details.
 
@@ -134,16 +139,22 @@ identity. Their complete provider-specific shapes have not been verified.
   different set sizes.
 - Rebrickable's minifigure exclusion is explicitly requested, but should still
   be verified with a set that contains minifigures.
-- The UI currently displays part keys such as `3001:1`, not part names or
-  images.
-- The response does not yet identify which owned sets contributed each part.
+- The UI now displays part names, part numbers, color names, and lazy-loaded
+  part images with an accessible fallback.
+- Contributor details are now returned by the backend and displayed in the
+  Explore page. They are expandable so the main part list stays compact.
 - An incomplete set number such as `75280` can produce an empty comparison;
   full Rebrickable numbers such as `75280-1` should be used.
 - The empty-inventory state currently displays `0%` and zero counts and should
   be given a clearer message.
-- Buildability requests can still be expensive because one Explore comparison
-  loads the target and each owned set inventory.
-- Inventory caching has not been designed or implemented.
+- Buildability summaries are cached in the `StudFinderBuildabilityCache`
+  DynamoDB table using `userId` and `targetSetNum` as the keys. The cache stores
+  only the summary, collection fingerprint, and timestamps.
+- A collection fingerprint is created from sorted set numbers and quantities.
+  When the collection changes, the fingerprint no longer matches and the
+  route calculates and stores a fresh summary.
+- The cache does not rely on DynamoDB TTL yet, so old records remain until
+  replaced by a later comparison.
 - The deployed Beanstalk version must be rebuilt and tested after these
   changes.
 
@@ -160,12 +171,11 @@ identity. Their complete provider-specific shapes have not been verified.
 
 ### Later improvements
 
-6. Return part names, colors, and images for the missing-parts list.
-7. Show which owned sets contributed each available part.
-8. Add caching or stored normalized inventories to reduce Rebrickable requests.
-9. Ask the Security Analyst to review user isolation, API exposure, and
+6. Consider caching normalized inventories if summary caching is not enough to
+   reduce Rebrickable requests.
+7. Ask the Security Analyst to review user isolation, API exposure, and
    excessive Rebrickable requests.
-10. Consider a focused test framework only if the project needs more automated
+8. Consider a focused test framework only if the project needs more automated
     coverage.
 
 The comparison formula is:

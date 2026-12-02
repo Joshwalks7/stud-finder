@@ -1,8 +1,8 @@
 # CSE 310 - Sprint Time Log
 
-Name:
+Name: Joshua Walker
 
-Sprint #:
+Sprint #: 5
 
 ## Instructions
 
@@ -36,6 +36,8 @@ The expected minimum amount of time each Sprint for each category is as follows:
 |11/23/26  |10:15am   |TP      |Created Gemini API key and began developm...|60           |
 |11/25/26  |1:39pm    |IM      |Experimented with AI analysis w/ Gemini Key |105          |
 |11/25/26  |7:50pm    |IM      |Created features page with agent assistance |65           |
+|11/30/26  |10:15am   |TP      |Refined Gemini AI to be faster              |60           |
+|12/1/26   |6:00pm    |IM      |Added new features/refinement to expl. page |90           |
 
 _Note: Add more rows as needed._
 
