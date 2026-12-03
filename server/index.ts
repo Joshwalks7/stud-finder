@@ -24,6 +24,7 @@ import {
     saveWishlistItem,
     updateCollectionQuantity,
 } from "./dynamoDb";
+import { askGemini } from "./gemini";
 
 const app = express();
 const port = Number(process.env.PORT) || 3001;
@@ -227,6 +228,42 @@ app.delete("/api/wishlist/:setNum", requireAuth, async (request, response) => {
         response.status(204).send();
     } catch {
         response.status(500).json({ message: "Unable to remove the wishlist item." });
+    }
+});
+
+app.post("/api/chat", requireAuth, async (request, response) => {
+    const message = request.body?.message;
+    const useWebSearch = request.body?.useWebSearch === true;
+
+    if (typeof message !== "string" || !message.trim()) {
+        response.status(400).json({ message: "A chat message is required." });
+        return;
+    }
+
+    if (message.length > 4_000) {
+        response.status(400).json({ message: "The chat message is too long." });
+        return;
+    }
+
+    try {
+        const answer = await askGemini(message.trim(), { useWebSearch });
+        response.json({ answer });
+    } catch (error) {
+        console.error("Gemini chat error:", error);
+
+        const statusCode =
+            typeof error === "object" && error !== null && "statusCode" in error
+                ? error.statusCode
+                : undefined;
+
+        if (useWebSearch && statusCode === 429) {
+            response.status(429).json({
+                message: "Web search is unavailable with the current Gemini API access. Try asking without web search.",
+            });
+            return;
+        }
+
+        response.status(500).json({ message: "Unable to generate a chat response." });
     }
 });
 

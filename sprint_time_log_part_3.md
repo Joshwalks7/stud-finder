@@ -38,6 +38,9 @@ The expected minimum amount of time each Sprint for each category is as follows:
 |11/25/26  |7:50pm    |IM      |Created features page with agent assistance |65           |
 |11/30/26  |10:15am   |TP      |Refined Gemini AI to be faster              |60           |
 |12/1/26   |6:00pm    |IM      |Added new features/refinement to expl. page |90           |
+|12/1/26   |7:45pm    |TM      |Created PowerPoint and documented wardrobe  |60           |
+|12/2/26   |10:15am   |MTG     |Presented sprint 5 progress with PowerPoint |60           |
+|12/3/26   |12:33pm   |IM      |Created AI chat interface for LEGO export   |90           |
 
 _Note: Add more rows as needed._
 
