@@ -42,6 +42,7 @@ The expected minimum amount of time each Sprint for each category is as follows:
 |12/2/26   |10:15am   |MTG     |Presented sprint 5 progress with PowerPoint |60           |
 |12/3/26   |12:33pm   |IM      |Created AI chat interface for LEGO export   |110          |
 |12/4/26   |10:15am   |MTG     |Presented Stud Finder Project               |60           |
+|12/4/26   |12:30pm   |IM      |Finishing up project documentation          |45           |
 
 _Note: Add more rows as needed._
 
@@ -49,7 +50,7 @@ _Note: Add more rows as needed._
 
 |Categroy                       |Total Time (Hours:Minutes)|
 |-------------------------------|:------------------------:|
-|IM - Individual Module         |                          |
+|IM - Individual Module         |          10:00           |
 |TP - Team Project              |           4:15           |
 |MTG - Class Meetings           |           4:00           |
 |**TOTAL**                      |                          |

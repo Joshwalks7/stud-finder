@@ -21,6 +21,7 @@ Steps to install, build, and run the software locally:
    VITE_COGNITO_USER_POOL_ID=your_user_pool_id
    VITE_COGNITO_CLIENT_ID=your_app_client_id
    VITE_COGNITO_REGION=us-east-1
+   GEMINI_API_KEY=your_gemini_api_key_here
    ```
 
    Never commit `.env` or share its secret values.
@@ -65,6 +66,7 @@ variables in Elastic Beanstalk instead of placing `.env` in the ZIP:
 REBRICKABLE_API_KEY=your_api_key_here
 COGNITO_USER_POOL_ID=your_user_pool_id
 COGNITO_CLIENT_ID=your_app_client_id
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
 The DynamoDB table names default to `StudFinderCollection` and
@@ -81,6 +83,10 @@ tables.
 6. Collection and wishlist data are stored in DynamoDB and associated with the
    signed-in user's Cognito ID.
 7. Sign out from the Account page when finished.
+8. Open LEGO Chat to ask questions about LEGO sets, themes, parts, and rumors.
+9. Press Enter to send a chat message or Shift+Enter to add a new line.
+10. Enable web search only when current information is needed and available for
+    the Gemini API project.
 
 ## Development Environment
 
@@ -95,14 +101,19 @@ tables.
 * Amazon DynamoDB
 * AWS Elastic Beanstalk
 * ESLint
+* Google Gemini API through `@google/genai`
+* `react-markdown` for formatted AI responses
 
 During development, Vite serves the React frontend on port 5173 and proxies
 `/api` requests to the Express server on port 3001. The Express server keeps the
-Rebrickable API key out of the browser and forwards search requests to Rebrickable.
+Rebrickable and Gemini API keys out of the browser. It forwards Rebrickable
+requests and authenticated chat requests to their respective services.
 
 In production, Express serves the built files from `dist` and handles the API
 routes. Elastic Beanstalk supplies the server's `PORT` value and provides the
-AWS environment in which the application accesses DynamoDB.
+AWS environment in which the application accesses DynamoDB. Gemini's
+`GEMINI_API_KEY` must be configured as an Elastic Beanstalk environment property
+and must not be included in the deployment ZIP.
 
 
 ## Useful Websites to Learn More
@@ -116,8 +127,8 @@ I found these websites useful in developing this software:
 
 The following items I plan to fix, improve, and/or add to this project in the future:
 
-* [ ] Create the Explore Page
-* [ ] Calculate the percentage of a set that could be built from the collection's pieces
-* [ ] Add detailed set inventories and part-level collection tracking
+* [ ] Improve AI skills.md files
+* [ ] Runs more security tests
+* [ ] Add community page
 * [ ] Add purchase prices, notes, condition, and wishlist priorities
 * [ ] Create a more user-friendly URL for the project
