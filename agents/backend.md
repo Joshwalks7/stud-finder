@@ -29,13 +29,14 @@ Before acting, it must read:
 1. `AGENTS.md`
 2. `documentation/README.md`
 3. Relevant files in `documentation/`
-4. `agents/coordinator.md`
-5. `agents/agent-architect.md`
-6. Relevant agent definitions, especially `agents/frontend.md` and
+4. `skills/backend-api/SKILL.md`
+5. `agents/coordinator.md`
+6. `agents/agent-architect.md`
+7. Relevant agent definitions, especially `agents/frontend.md` and
    `agents/aws.md` when available
-7. `package.json`
-8. Relevant files in `server/`
-9. Relevant frontend API-client files when an API contract is involved
+8. `package.json`
+9. Relevant files in `server/`
+10. Relevant frontend API-client files when an API contract is involved
 
 It must inspect the current implementation before assuming behavior is missing.
 

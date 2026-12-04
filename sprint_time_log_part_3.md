@@ -32,7 +32,7 @@ The expected minimum amount of time each Sprint for each category is as follows:
 |11/18/26  |10:15am   |TP      |Discussed spint 5 sprint goals and bugs     |60           |
 |11/18/26  |6:27pm    |IM      |Created three new agents and began  explore |60           |
 |11/20/26  |10:15am   |MTG     |Merged new UI and began investing AI feature|60           |
-|11/21/26  |7:40pm    |TP      |Researched AI implementation                |35           |
+|11/21/26  |7:40pm    |TP      |Researched AI implementation                |15           |
 |11/23/26  |10:15am   |TP      |Created Gemini API key and began developm...|60           |
 |11/25/26  |1:39pm    |IM      |Experimented with AI analysis w/ Gemini Key |105          |
 |11/25/26  |7:50pm    |IM      |Created features page with agent assistance |65           |
@@ -40,7 +40,8 @@ The expected minimum amount of time each Sprint for each category is as follows:
 |12/1/26   |6:00pm    |IM      |Added new features/refinement to expl. page |90           |
 |12/1/26   |7:45pm    |TM      |Created PowerPoint and documented wardrobe  |60           |
 |12/2/26   |10:15am   |MTG     |Presented sprint 5 progress with PowerPoint |60           |
-|12/3/26   |12:33pm   |IM      |Created AI chat interface for LEGO export   |90           |
+|12/3/26   |12:33pm   |IM      |Created AI chat interface for LEGO export   |110          |
+|12/4/26   |10:15am   |MTG     |Presented Stud Finder Project               |60           |
 
 _Note: Add more rows as needed._
 
@@ -49,6 +50,6 @@ _Note: Add more rows as needed._
 |Categroy                       |Total Time (Hours:Minutes)|
 |-------------------------------|:------------------------:|
 |IM - Individual Module         |                          |
-|TP - Team Project              |                          |
-|MTG - Class Meetings           |                          |
+|TP - Team Project              |           4:15           |
+|MTG - Class Meetings           |           4:00           |
 |**TOTAL**                      |                          |
